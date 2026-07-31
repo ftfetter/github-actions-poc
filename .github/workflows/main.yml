@@ -20,8 +20,8 @@ jobs:
     needs: validation
     uses: $/.github/workflows/docker.yml
     secrets:
-      dockerhub_username: ${{ secrets.DOCKERHUB_USERNAME }}
-      dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
+      dockerhub_username: ${{ secrets.DOCKER_HUB_USERNAME }}
+      dockerhub_token: ${{ secrets.DOCKER_HUB_TOKEN }}
 
   compilation_production:
     if: github.event_name == 'push' && github.ref_name == 'main'
@@ -30,5 +30,5 @@ jobs:
     with:
       deploy_version: production
     secrets:
-      dockerhub_username: ${{ secrets.DOCKERHUB_USERNAME }}
-      dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
+      dockerhub_username: ${{ secrets.DOCKER_HUB_USERNAME }}
+      dockerhub_token: ${{ secrets.DOCKER_HUB_TOKEN }}
