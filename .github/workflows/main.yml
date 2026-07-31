@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - "feature/**"
+      - "develop"
+      - "main"
+  pull_request:
+    branches:
+      - "develop"
+      - "main"
+
+jobs:
+  validation:
+    uses: $/.github/workflows/go.yml
+
+  compilation_develop:
+    if: github.event_name == 'push' && github.ref_name == 'develop'
+    needs: validation
+    uses: $/.github/workflows/docker.yml
+    secrets:
+      dockerhub_username: ${{ secrets.DOCKERHUB_USERNAME }}
+      dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
+
+  compilation_production:
+    if: github.event_name == 'push' && github.ref_name == 'main'
+    needs: validation
+    uses: $/.github/workflows/docker.yml
+    with:
+      deploy_version: production
+    secrets:
+      dockerhub_username: ${{ secrets.DOCKERHUB_USERNAME }}
+      dockerhub_token: ${{ secrets.DOCKERHUB_TOKEN }}
